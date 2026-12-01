@@ -48,7 +48,7 @@
       Umbraco 17.7 and 18.2 still resolve. The package does not reference them, because a consuming site
       resolves its own. Remove these and their references once UmbracoDevVersion depends on 10.0.13 or later.
     -->
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.13" />
     <!--
       MessagePack 3.1.12 fixes GHSA-qhrr-8q5h-9q3h (published 2026-10-15), which Umbraco 17.7 and 18.2
