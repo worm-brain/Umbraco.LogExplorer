@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["umbraco-spawn-harness @ git+https://github.com/worm-brain/umbraco-spawn-harness@v0.1.0"]
+# dependencies = ["umbraco-spawn-harness @ git+https://github.com/worm-brain/umbraco-spawn-harness@v0.2.0"]
 # ///
 """Pre-publish smoke test of the packed Log Explorer nupkgs (ADR 0022).
 
@@ -77,7 +77,7 @@ def read_packages(folder):
 def declared_floor(major):
     """The lowest Umbraco version the package declares for a major (UmbracoPackageRange, ADR 0010).
 
-    :param major: 17 or 18.
+    :param major: 17, 18 or 19.
     :returns: the floor version, e.g. `17.0.0`.
     :raises SystemExit: when Directory.Packages.props has no range for the major.
     """
@@ -91,7 +91,7 @@ def declared_floor(major):
 def versions_to_try(major):
     """The declared floor of the major and its newest stable release, without duplicates.
 
-    :param major: 17 or 18.
+    :param major: 17, 18 or 19.
     :returns: the exact Umbraco versions.
     """
     latest = resolve_umbraco_version(str(major)) or sys.exit(f"error: no stable Umbraco {major} on nuget.org")
@@ -154,8 +154,10 @@ def call(session, method, url, body=None):
     :returns: the parsed JSON body.
     :raises SmokeFailure: when the status is not 200 or the body is not JSON.
     """
-    status, _, text = session.http.request(method, session.host + url, json_body=body,
-                                           headers={"Authorization": f"Bearer {session.token}"})
+    # From Umbraco 19 the harness signs in with a cookie session (token None): the cookies alone
+    # authenticate, and no Authorization header is sent. Before 19 the bearer token does.
+    headers = {"Authorization": f"Bearer {session.token}"} if session.token is not None else {}
+    status, _, text = session.http.request(method, session.host + url, json_body=body, headers=headers)
     if status != 200:
         raise SmokeFailure(f"{method} {url} returned HTTP {status}: {text[:300]}")
     try:
@@ -253,7 +255,7 @@ def main():
     p = argparse.ArgumentParser(prog="smoke_nupkg.py", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--packages", required=True, help="Folder of packed .nupkg files (dotnet pack -o)")
-    p.add_argument("--major", required=True, type=int, choices=(17, 18), help="Umbraco major the packages target")
+    p.add_argument("--major", required=True, type=int, choices=(17, 18, 19), help="Umbraco major the packages target")
     p.add_argument("--umbraco", action="append", help="Exact Umbraco version to try (repeatable; default: floor and latest)")
     p.add_argument("--root", help="Folder for the spawned sites (default: a new temp folder)")
     p.add_argument("--keep", action="store_true", help="Leave the sites running")
