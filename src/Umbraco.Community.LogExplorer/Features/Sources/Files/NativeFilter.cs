@@ -21,14 +21,15 @@ namespace Umbraco.Community.LogExplorer.Features.Sources.Files;
 /// <see cref="SerilogLegacyNameResolver"/> over <see cref="SerilogExpressionsFunctions"/>, which adds
 /// <c>Has()</c> and the long built-in names (<c>@Level</c>, <c>@Message</c>, <c>@MessageTemplate</c>,
 /// <c>@Exception</c>, <c>@Properties</c>, <c>@Timestamp</c>). Like the core viewer, an input with no
-/// space and none of <c>()+=*&lt;&gt;%-</c> is a plain, case-sensitive search of the rendered message.
+/// space and none of <c>()+=*&lt;&gt;%-</c> is a plain search of the rendered message: case-sensitive
+/// on Umbraco 17 and 18, case-insensitive on 19 (<see cref="MessageSearch"/>, ADR 0031).
 /// </para>
 /// <para>
 /// One deliberate difference: where the core viewer silently falls back to a message search when
 /// an expression does not compile, this throws, so native mode shows the error and its position.
 /// </para>
 /// </remarks>
-internal static class NativeFilter
+internal static partial class NativeFilter
 {
     // The core viewer treats an input without any of these (and without a space) as plain text.
     private static readonly SearchValues<char> ExpressionOperators = SearchValues.Create(
@@ -114,16 +115,24 @@ internal static class NativeFilter
     }
 
     /// <summary>
-    /// The expression a native query stands for: itself, or for plain text the case-sensitive
-    /// message search the core viewer runs instead. Lets the query be embedded in a larger
-    /// expression without the plain-text reading being lost.
+    /// The expression a native query stands for: itself, or for plain text the message search the
+    /// core viewer runs instead. Lets the query be embedded in a larger expression without the
+    /// plain-text reading being lost.
     /// </summary>
     /// <param name="nativeQuery">A non-blank native query.</param>
     /// <returns>An expression in the core viewer's dialect.</returns>
     public static string ToExpression(string nativeQuery) =>
         IsPlainText(nativeQuery)
-            ? $"@Message like '%{SerilogExpression.EscapeLikeExpressionContent(nativeQuery)}%'"
+            ? MessageSearch(SerilogExpression.EscapeLikeExpressionContent(nativeQuery))
             : nativeQuery;
+
+    /// <summary>
+    /// The core viewer's plain-text search for this Umbraco major: a <c>like</c> over the rendered
+    /// message, with or without <c>ci</c> as that major's <c>ExpressionFilter</c> has it.
+    /// </summary>
+    /// <param name="escapedText">The plain text, already escaped for a <c>like</c> pattern.</param>
+    /// <returns>The message search expression.</returns>
+    private static partial string MessageSearch(string escapedText);
 
     private static bool IsPlainText(string nativeQuery) =>
         !nativeQuery.Contains(' ', StringComparison.Ordinal)

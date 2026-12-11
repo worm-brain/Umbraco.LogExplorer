@@ -20,7 +20,7 @@ Closes #<!-- issue number -->
 
 - [ ] This PR closes a single issue that is labelled `accepted` or `help wanted`.
 - [ ] The diff is scoped to that issue - no unrelated reformatting, renames, or dependency bumps.
-- [ ] `dotnet build -warnaserror` and `dotnet test` pass locally for Umbraco 17 and 18 (`-p:UmbracoMajor=18`).
+- [ ] `dotnet build -warnaserror` and `dotnet test` pass locally for Umbraco 17, 18 and 19 (`-p:UmbracoMajor=18`, `-p:UmbracoMajor=19`).
 - [ ] If the client changed: `bun run format:check`, `typecheck`, `test` and `build` pass.
 - [ ] Formatted with CSharpier and Prettier.
 - [ ] C# members I touched have XML doc comments; exported TypeScript I touched has TSDoc.

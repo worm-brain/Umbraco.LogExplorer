@@ -333,7 +333,7 @@ public class SimpleSyntaxParserTests
     private static NotNode Not(FilterNode child) => new(child);
 
     private static ConditionNode Cond(string field, FilterOperator op, string? valueJson) =>
-        new(field, op, valueJson is null ? null : JsonDocument.Parse(valueJson).RootElement);
+        new(field, op, valueJson is null ? null : JsonElement.Parse(valueJson));
 
     private static string ToJson(IReadOnlyList<FilterNode> chips) =>
         JsonSerializer.Serialize(chips, LogJson.Options);

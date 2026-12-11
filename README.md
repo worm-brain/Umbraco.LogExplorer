@@ -138,8 +138,8 @@ tool teaches the syntax as you use it.
 
 ## Install
 
-The package comes in one line per Umbraco major: `17.x` versions for Umbraco 17 and `18.x` versions
-for Umbraco 18. Pick the line that matches your site:
+The package comes in one line per Umbraco major: `17.x` versions for Umbraco 17, `18.x` versions
+for Umbraco 18 and `19.x` versions for Umbraco 19. Pick the line that matches your site:
 
 ```sh
 # Umbraco 17
@@ -147,10 +147,13 @@ dotnet add package Umbraco.Community.LogExplorer --version 17.0.0
 
 # Umbraco 18
 dotnet add package Umbraco.Community.LogExplorer --version 18.0.0
+
+# Umbraco 19
+dotnet add package Umbraco.Community.LogExplorer --version 19.0.0
 ```
 
 Use the newest version of your line listed on [NuGet](https://www.nuget.org/packages/Umbraco.Community.LogExplorer).
-Without `--version`, `dotnet add package` picks the newest version overall, which is the `18.x`
+Without `--version`, `dotnet add package` picks the newest version overall, which is the `19.x`
 line.
 
 ## Quick start
@@ -188,8 +191,10 @@ The [configuration reference](docs/reference/configuration.md) lists every setti
 | ------- | ------------ | ------- |
 | 17.x    | `17.*`       | 10      |
 | 18.x    | `18.*`       | 10      |
+| 19.x    | `19.*`       | 11      |
 
-Umbraco 16 and earlier are not supported.
+Umbraco 19 is a short-term-support release (supported by Umbraco to December 2027); 17 is the
+long-term-support one. Umbraco 16 and earlier are not supported.
 
 ## Documentation
 

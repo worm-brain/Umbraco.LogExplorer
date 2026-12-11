@@ -1,6 +1,6 @@
 # Umbraco Log Explorer documentation
 
-Umbraco Log Explorer is a rich, click-to-filter log explorer for the Umbraco 17 and 18 backoffice
+Umbraco Log Explorer is a rich, click-to-filter log explorer for the Umbraco 17, 18 and 19 backoffice
 and a drop-in replacement for the built-in Log Viewer. The pages below follow
 [Diataxis](https://diataxis.fr/): pick the kind that matches what you are trying to do.
 

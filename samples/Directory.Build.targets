@@ -5,6 +5,15 @@
     therefore skips the site instead of producing one that cannot start. This file is imported after the SDK's
     targets, so the import below can replace Build. It also shadows any Directory.Build.targets at the root.
   -->
+  <!--
+    A solution build still restores the skipped site, against the other major's Umbraco. Its NuGet audit would
+    then report advisories in a dependency graph that is never built or run (ImageSharp 3 in Site19 on a 17 build,
+    for example), so the audit is off for a skipped site only. Each site is audited on its own major.
+  -->
+  <PropertyGroup Condition="'$(SampleUmbracoMajor)' != '' and '$(SampleUmbracoMajor)' != '$(UmbracoMajor)'">
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
   <Import
     Project="SkipOtherMajor.targets"
     Condition="'$(SampleUmbracoMajor)' != '' and '$(SampleUmbracoMajor)' != '$(UmbracoMajor)'"

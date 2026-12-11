@@ -277,19 +277,6 @@ public class FileQueryCompilerTests
     }
 
     [Fact]
-    public void Compile_PlainTextNativeQuery_AppendsTheMessageSearchItStandsFor()
-    {
-        // Arrange
-        LogQuery query = new() { Range = LastHour, NativeQuery = "timeout" };
-
-        // Act
-        string? native = FileQueryCompiler.Compile(query).Native;
-
-        // Assert
-        Assert.Equal("(@Message like '%timeout%')", native);
-    }
-
-    [Fact]
     public void Compile_NoFilter_HasNoNativeQuery()
     {
         // Arrange
@@ -436,5 +423,5 @@ public class FileQueryCompilerTests
     private static ConditionNode Condition(string field, FilterOperator op, string valueJson) =>
         new(field, op, valueJson == "null" ? null : Json(valueJson));
 
-    private static JsonElement Json(string json) => JsonDocument.Parse(json).RootElement.Clone();
+    private static JsonElement Json(string json) => JsonElement.Parse(json);
 }

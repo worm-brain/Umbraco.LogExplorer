@@ -1,6 +1,6 @@
 # ADR 0013: The files source's native dialect is the core Log Viewer's own Serilog.Expressions setup
 
-- Status: Accepted
+- Status: Accepted, amended by ADR 0031 (plain text is case-insensitive on Umbraco 19)
 - Date: 2026-10-01
 - Issue: #34
 

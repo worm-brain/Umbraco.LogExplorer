@@ -1,11 +1,17 @@
 import { fileURLToPath } from "node:url";
 
+/** The Umbraco majors with a sample site (ADR 0010, ADR 0031). */
+const MAJORS = [17, 18, 19] as const;
+
+/** An Umbraco major with a sample site. */
+export type Major = (typeof MAJORS)[number];
+
 /** One sample site the suite runs against (ADR 0020). */
 export interface E2eSite {
   /** Playwright project name, also the storage-state file name. */
-  name: "site17" | "site18";
+  name: `site${Major}`;
   /** Umbraco major the site is built for (ADR 0010). */
-  major: 17 | 18;
+  major: Major;
   /** HTTPS port; the backoffice login refuses plain HTTP (OpenIddict ID2083). */
   port: number;
   baseURL: string;
@@ -16,18 +22,18 @@ export interface E2eSite {
 const repoRoot = fileURLToPath(new URL("../../../../../", import.meta.url));
 
 /**
- * Defaults stay clear of the sample sites' own launch ports (44370, 44380) and the ranges other
- * worktrees use (44370-44373, 44380-44383), so a site left running for manual work is never
- * reused by accident.
+ * Defaults stay clear of the sample sites' own launch ports (44370, 44380, 44390) and the ranges
+ * other worktrees use (44370-44373, 44380-44383, 44390-44393), so a site left running for manual
+ * work is never reused by accident.
  */
-const DEFAULT_PORTS = { 17: 44374, 18: 44384 } as const;
+const DEFAULT_PORTS: Readonly<Record<Major, number>> = { 17: 44374, 18: 44384, 19: 44394 };
 
-function port(major: 17 | 18): number {
+function port(major: Major): number {
   const value = process.env[`E2E_SITE${major}_PORT`];
   return value ? Number(value) : DEFAULT_PORTS[major];
 }
 
-function site(major: 17 | 18): E2eSite {
+function site(major: Major): E2eSite {
   const sitePort = port(major);
   return {
     name: `site${major}`,
@@ -39,13 +45,13 @@ function site(major: 17 | 18): E2eSite {
 }
 
 /**
- * The sites this run covers. `E2E_SITES` is a comma list of majors (`17`, `18` or `17,18`, the
+ * The sites this run covers. `E2E_SITES` is a comma list of majors (`19`, `17,18`; every major by
  * default); CI runs one major per matrix job.
  */
-export const sites: ReadonlyArray<E2eSite> = (process.env.E2E_SITES ?? "17,18")
+export const sites: ReadonlyArray<E2eSite> = (process.env.E2E_SITES ?? MAJORS.join(","))
   .split(",")
   .map((value) => Number(value.trim()))
-  .filter((major): major is 17 | 18 => major === 17 || major === 18)
+  .filter((major): major is Major => (MAJORS as ReadonlyArray<number>).includes(major))
   .map(site);
 
 /** The repository root, with a trailing separator. */

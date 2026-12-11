@@ -8,7 +8,8 @@ and see the query it runs whenever you want it.
 
 ## Install
 
-One package line per Umbraco major: `17.x` for Umbraco 17, `18.x` for Umbraco 18.
+One package line per Umbraco major: `17.x` for Umbraco 17 and `18.x` for Umbraco 18 (both .NET 10),
+`19.x` for Umbraco 19 (.NET 11; 19 is a short-term-support release).
 
 ```sh
 # Umbraco 17
@@ -16,9 +17,12 @@ dotnet add package Umbraco.Community.LogExplorer --version 17.0.0
 
 # Umbraco 18
 dotnet add package Umbraco.Community.LogExplorer --version 18.0.0
+
+# Umbraco 19
+dotnet add package Umbraco.Community.LogExplorer --version 19.0.0
 ```
 
-Use the newest version of your line. Without `--version`, the newest overall is the `18.x` line.
+Use the newest version of your line. Without `--version`, the newest overall is the `19.x` line.
 
 ## Quick start
 

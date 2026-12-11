@@ -5,7 +5,8 @@ import type { E2eSite } from "./sites.js";
 /**
  * Console errors that are not failures, each with the reason it is safe to ignore. Empty on
  * purpose: every entry hides a class of real errors too. The one known noise, the backoffice's
- * token-refresh 400 on the login page, happens before `logIn` returns, so no guard sees it.
+ * token-refresh 400 on the login page (two 401s on Umbraco 19), happens before `logIn` returns,
+ * so no guard sees it.
  */
 const ALLOWED_CONSOLE_ERRORS: ReadonlyArray<{ pattern: RegExp; reason: string }> = [];
 

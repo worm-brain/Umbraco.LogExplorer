@@ -9,16 +9,24 @@
     <!-- Pin the Umbraco version we develop against for this major (the package itself floats from the floor). -->
     <PackageReference Include="Umbraco.Cms.Web.Website" VersionOverride="$(UmbracoDevVersion)" />
     <PackageReference Include="Umbraco.Cms.Api.Management" VersionOverride="$(UmbracoDevVersion)" />
-    <!-- Patched versions of Umbraco's transitive dependencies (Directory.Packages.props). Remove once Umbraco ships them. -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" />
-    <PackageReference Include="Microsoft.Bcl.Cryptography" />
-    <PackageReference Include="Microsoft.Extensions.Identity.Core" />
-    <PackageReference Include="System.Security.Cryptography.Xml" />
-    <PackageReference Include="MessagePack" />
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" />
+  </ItemGroup>
+
+  <!--
+    Patched versions of Umbraco's transitive dependencies (Directory.Packages.props). Remove once Umbraco ships them.
+    Microsoft.Bcl.Cryptography is pinned on every major, at a version per major; the rest on 17 and 18 only.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'">
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+    <PackageReference Include="MessagePack" />
   </ItemGroup>
 
   <ItemGroup>

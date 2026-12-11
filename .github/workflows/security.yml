@@ -89,7 +89,7 @@ jobs:
       fail-fast: false
       matrix:
         # Each Umbraco major restores its own dependency graph (ADR 0010), so each is audited.
-        umbraco: [17, 18]
+        umbraco: [17, 18, 19]
     env:
       # `dotnet list package` evaluates the projects itself and takes no -p: switches, so the major
       # reaches it as an environment variable, which MSBuild reads as a property like any other.
@@ -102,6 +102,9 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # SDK 11 (global.json) builds every major; the .NET 10 SDK alongside it brings the runtime the
+          # 17/18 tests and sites run on, and the one CSharpier (rollForward: false) needs (ADR 0031).
+          dotnet-version: 10.0.x
           global-json-file: global.json
 
       # Audits the packages every project references directly, which for the package projects are the
@@ -120,6 +123,9 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # SDK 11 (global.json) builds every major; the .NET 10 SDK alongside it brings the runtime the
+          # 17/18 tests and sites run on, and the one CSharpier (rollForward: false) needs (ADR 0031).
+          dotnet-version: 10.0.x
           global-json-file: global.json
 
       # Packing builds the backoffice client, which ships inside the package.

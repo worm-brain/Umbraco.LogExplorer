@@ -190,13 +190,7 @@ public class LogRecordFilterTests
         FilterOperator op,
         string? valueJson,
         bool caseInsensitive = true
-    ) =>
-        new(
-            field,
-            op,
-            valueJson is null ? null : JsonDocument.Parse(valueJson).RootElement,
-            caseInsensitive
-        );
+    ) => new(field, op, valueJson is null ? null : JsonElement.Parse(valueJson), caseInsensitive);
 
     private static Dictionary<string, JsonElement> Attributes(string json) =>
         JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json)!;
