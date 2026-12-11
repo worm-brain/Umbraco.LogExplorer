@@ -261,18 +261,15 @@ internal sealed class ReverseLogFileReader
             }
 
             ReadOnlyMemory<byte> bytes = _bytes.WrittenMemory;
-            ParallelWork.For(
-                _lines.Count,
-                index =>
-                {
-                    Line line = _lines[index];
-                    _events[index] = LogLineParser.Parse(
-                        bytes.Span.Slice(line.BufferStart, line.Length),
-                        line.Start,
-                        out _malformed[index]
-                    );
-                }
-            );
+            ParallelWork.For(_lines.Count, index =>
+            {
+                Line line = _lines[index];
+                _events[index] = LogLineParser.Parse(
+                    bytes.Span.Slice(line.BufferStart, line.Length),
+                    line.Start,
+                    out _malformed[index]
+                );
+            });
             _parsed = true;
         }
 

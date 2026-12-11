@@ -70,9 +70,8 @@ public class FacetsControllerTests
         );
 
         // Assert
-        Assert.DoesNotContain(
-            result.Facets[0].TopValues,
-            value => value.Value.GetString() == "wn1xsdwk000EJK"
+        Assert.DoesNotContain(result.Facets[0].TopValues, value =>
+            value.Value.GetString() == "wn1xsdwk000EJK"
         );
     }
 

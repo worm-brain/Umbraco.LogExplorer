@@ -66,117 +66,108 @@ internal sealed class SampleEvents
         bool slow = _random.NextDouble() < 0.02;
         int duration = slow ? _random.Next(1_200, 8_000) : _random.Next(3, 180);
 
-        InRequest(
-            path,
-            requestId =>
+        InRequest(path, requestId =>
+        {
+            _requests.LogInformation(
+                "Request starting {Protocol} {RequestMethod} {RequestPath}",
+                "HTTP/2",
+                "GET",
+                path
+            );
+            if (path.StartsWith("/api/basket", StringComparison.Ordinal))
             {
-                _requests.LogInformation(
-                    "Request starting {Protocol} {RequestMethod} {RequestPath}",
-                    "HTTP/2",
-                    "GET",
-                    path
+                // Nested object and array properties ({@...} keeps their structure).
+                var cart = new
+                {
+                    Total = Math.Round(_random.NextDouble() * 250, 2),
+                    Items = _random.Next(1, 6),
+                    Currency = "GBP",
+                };
+                string[] tags = Tags.OrderBy(_ => _random.Next())
+                    .Take(_random.Next(1, 3))
+                    .ToArray();
+                _basket.LogInformation(
+                    "Basket {RequestId} priced {@Cart} with tags {@Tags}",
+                    requestId,
+                    cart,
+                    tags
                 );
-                if (path.StartsWith("/api/basket", StringComparison.Ordinal))
-                {
-                    // Nested object and array properties ({@...} keeps their structure).
-                    var cart = new
-                    {
-                        Total = Math.Round(_random.NextDouble() * 250, 2),
-                        Items = _random.Next(1, 6),
-                        Currency = "GBP",
-                    };
-                    string[] tags = Tags.OrderBy(_ => _random.Next())
-                        .Take(_random.Next(1, 3))
-                        .ToArray();
-                    _basket.LogInformation(
-                        "Basket {RequestId} priced {@Cart} with tags {@Tags}",
-                        requestId,
-                        cart,
-                        tags
-                    );
-                }
+            }
 
-                if (slow)
-                {
-                    _requests.LogWarning(
-                        "Slow request {RequestMethod} {RequestPath} took {Duration} ms",
-                        "GET",
-                        path,
-                        duration
-                    );
-                }
-
-                _requests.LogInformation(
-                    "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
+            if (slow)
+            {
+                _requests.LogWarning(
+                    "Slow request {RequestMethod} {RequestPath} took {Duration} ms",
                     "GET",
                     path,
-                    200,
                     duration
                 );
             }
-        );
+
+            _requests.LogInformation(
+                "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
+                "GET",
+                path,
+                200,
+                duration
+            );
+        });
     }
 
     /// <summary>Logs a <see cref="NullReferenceException"/> thrown in a surface controller during a form post.</summary>
     public void SurfaceControllerNullReference()
     {
-        InRequest(
-            "/umbraco/surface/contact/submit",
-            _ =>
+        InRequest("/umbraco/surface/contact/submit", _ =>
+        {
+            try
             {
-                try
-                {
-                    ThrowNullReference();
-                }
-                catch (NullReferenceException ex)
-                {
-                    _surfaceController.LogError(
-                        ex,
-                        "Contact form submission failed for {FormName}",
-                        "contact"
-                    );
-                }
-
-                _requests.LogInformation(
-                    "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
-                    "POST",
-                    "/umbraco/surface/contact/submit",
-                    500,
-                    _random.Next(20, 90)
+                ThrowNullReference();
+            }
+            catch (NullReferenceException ex)
+            {
+                _surfaceController.LogError(
+                    ex,
+                    "Contact form submission failed for {FormName}",
+                    "contact"
                 );
             }
-        );
+
+            _requests.LogInformation(
+                "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
+                "POST",
+                "/umbraco/surface/contact/submit",
+                500,
+                _random.Next(20, 90)
+            );
+        });
     }
 
     /// <summary>Logs a SQL command timeout followed by a 30-second slow-request warning, in one request.</summary>
     public void SqlTimeout()
     {
-        InRequest(
-            "/blog",
-            _ =>
+        InRequest("/blog", _ =>
+        {
+            try
             {
-                try
-                {
-                    throw new TimeoutException(
-                        "Execution Timeout Expired. The timeout period elapsed prior to completion of the operation or the server is not responding."
-                    );
-                }
-                catch (TimeoutException ex)
-                {
-                    _database.LogError(
-                        ex,
-                        "An unhandled exception has occurred while executing the request."
-                    );
-                }
-
-                _requests.LogWarning(
-                    "Slow request {RequestMethod} {RequestPath} took {Duration} ms",
-                    "GET",
-                    "/blog",
-                    30_012
+                throw new TimeoutException(
+                    "Execution Timeout Expired. The timeout period elapsed prior to completion of the operation or the server is not responding."
                 );
             }
-        );
+            catch (TimeoutException ex)
+            {
+                _database.LogError(
+                    ex,
+                    "An unhandled exception has occurred while executing the request."
+                );
+            }
+
+            _requests.LogWarning(
+                "Slow request {RequestMethod} {RequestPath} took {Duration} ms",
+                "GET",
+                "/blog",
+                30_012
+            );
+        });
     }
 
     /// <summary>Logs a burst of 404s for one path, each as its own request (the "404 storm").</summary>
@@ -185,16 +176,14 @@ internal sealed class SampleEvents
     {
         for (int i = 0; i < count; i++)
         {
-            InRequest(
-                "/wp-login.php",
-                _ =>
-                    _requests.LogWarning(
-                        "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
-                        "GET",
-                        "/wp-login.php",
-                        404,
-                        _random.Next(2, 9)
-                    )
+            InRequest("/wp-login.php", _ =>
+                _requests.LogWarning(
+                    "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Duration} ms",
+                    "GET",
+                    "/wp-login.php",
+                    404,
+                    _random.Next(2, 9)
+                )
             );
         }
     }

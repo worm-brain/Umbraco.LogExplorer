@@ -375,8 +375,7 @@ internal sealed class MergedLogStream : IDisposable
         var positions = new Dictionary<string, (LogFile, long)>(StringComparer.OrdinalIgnoreCase);
         foreach (FilePosition position in starts)
         {
-            LogFile file =
-                locator.ParseFileName(position.FileName)
+            LogFile file = locator.ParseFileName(position.FileName)
                 ?? throw new ArgumentException(
                     $"Invalid position: '{position.FileName}' is not a log file name.",
                     nameof(starts)

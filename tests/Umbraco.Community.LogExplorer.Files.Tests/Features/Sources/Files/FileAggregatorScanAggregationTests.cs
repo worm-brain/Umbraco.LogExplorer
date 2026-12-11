@@ -234,13 +234,11 @@ public class FileAggregatorScanAggregationTests
         ];
 
         // Assert
-        Assert.All(
-            runs,
-            run =>
-                Assert.True(
-                    run.Elapsed < TimeSpan.FromSeconds(3) || run.Approximate,
-                    $"Took {run.Elapsed}"
-                )
+        Assert.All(runs, run =>
+            Assert.True(
+                run.Elapsed < TimeSpan.FromSeconds(3) || run.Approximate,
+                $"Took {run.Elapsed}"
+            )
         );
     }
 

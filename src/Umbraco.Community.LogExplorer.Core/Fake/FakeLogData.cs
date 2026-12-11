@@ -216,14 +216,12 @@ internal static partial class FakeLogData
         IReadOnlyDictionary<string, JsonElement> values
     ) =>
         PlaceholderPattern()
-            .Replace(
-                template,
-                match =>
-                    values.TryGetValue(match.Groups[1].Value, out JsonElement value)
-                        ? value.ValueKind == JsonValueKind.String
-                            ? $"\"{value.GetString()}\""
-                            : value.GetRawText()
-                        : match.Value
+            .Replace(template, match =>
+                values.TryGetValue(match.Groups[1].Value, out JsonElement value)
+                    ? value.ValueKind == JsonValueKind.String
+                        ? $"\"{value.GetString()}\""
+                        : value.GetRawText()
+                    : match.Value
             );
 
     [GeneratedRegex(@"\{(\w+)\}", RegexOptions.CultureInvariant)]

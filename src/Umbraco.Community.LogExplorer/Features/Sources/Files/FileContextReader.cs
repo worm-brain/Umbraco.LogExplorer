@@ -122,10 +122,9 @@ internal sealed class FileContextReader
         }
 
         // Matched against the listed names only, so the id's name never reaches the file system.
-        LogFile file =
-            files.FirstOrDefault(candidate =>
-                string.Equals(candidate.FileName, position.FileName, StringComparison.Ordinal)
-            ) ?? throw NotFound(recordId, $"there is no log file named '{position.FileName}'");
+        LogFile file = files.FirstOrDefault(candidate =>
+            string.Equals(candidate.FileName, position.FileName, StringComparison.Ordinal)
+        ) ?? throw NotFound(recordId, $"there is no log file named '{position.FileName}'");
 
         try
         {

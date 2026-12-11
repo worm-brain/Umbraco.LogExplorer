@@ -61,9 +61,8 @@ public class PatternsControllerTests
         );
 
         // Assert
-        Assert.All(
-            result.Patterns,
-            pattern => Assert.Equal(pattern.Count, pattern.CountsBySeverityShortName["error"])
+        Assert.All(result.Patterns, pattern =>
+            Assert.Equal(pattern.Count, pattern.CountsBySeverityShortName["error"])
         );
     }
 
