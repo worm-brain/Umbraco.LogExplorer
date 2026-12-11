@@ -61,8 +61,8 @@ internal static class AggregationBenchmark
     /// <returns>0 on success, 2 when no log folder was given.</returns>
     public static int Run(string[] args)
     {
-        string? directory =
-            Argument(args, "--logs") ?? Environment.GetEnvironmentVariable(LogsVariable);
+        string? directory = Argument(args, "--logs")
+            ?? Environment.GetEnvironmentVariable(LogsVariable);
         if (directory is null || !Directory.Exists(directory))
         {
             Console.Error.WriteLine($"Pass --logs <dir> or set {LogsVariable}.");
@@ -376,44 +376,34 @@ internal static class AggregationBenchmark
             ("UTF-8 decode to string", _ => { }),
             ("+ LogEventReader.ReadFromString (Newtonsoft)", text => Parse(text, null)),
             ("+ same, one serializer reused (instead)", text => Parse(text, serializer)),
-            (
-                "+ map, cheap members only",
-                text => MapOrSkip(Parse(text, null), anyFile, RecordParts.None)
+            ("+ map, cheap members only", text =>
+                MapOrSkip(Parse(text, null), anyFile, RecordParts.None)
             ),
-            (
-                "+ map Body (render)",
-                text => MapOrSkip(Parse(text, null), anyFile, RecordParts.Body)
+            ("+ map Body (render)", text =>
+                MapOrSkip(Parse(text, null), anyFile, RecordParts.Body)
             ),
-            (
-                "+ map Template (MD5)",
-                text => MapOrSkip(Parse(text, null), anyFile, RecordParts.Template)
+            ("+ map Template (MD5)", text =>
+                MapOrSkip(Parse(text, null), anyFile, RecordParts.Template)
             ),
-            (
-                "+ map Attributes (typed JSON)",
-                text => MapOrSkip(Parse(text, null), anyFile, RecordParts.Attributes)
+            ("+ map Attributes (typed JSON)", text =>
+                MapOrSkip(Parse(text, null), anyFile, RecordParts.Attributes)
             ),
             ("+ map All parts", text => MapOrSkip(Parse(text, null), anyFile, RecordParts.All)),
-            (
-                $"+ map All, then resolve {facetFields.Length} facet fields",
-                text =>
+            ($"+ map All, then resolve {facetFields.Length} facet fields", text =>
+            {
+                if (MapOrSkip(Parse(text, null), anyFile, RecordParts.All) is { } record)
                 {
-                    if (MapOrSkip(Parse(text, null), anyFile, RecordParts.All) is { } record)
+                    foreach (string field in facetFields)
                     {
-                        foreach (string field in facetFields)
+                        foreach (
+                            System.Text.Json.JsonElement value in LogFields.Resolve(record, field)
+                        )
                         {
-                            foreach (
-                                System.Text.Json.JsonElement value in LogFields.Resolve(
-                                    record,
-                                    field
-                                )
-                            )
-                            {
-                                _ = value.GetRawText();
-                            }
+                            _ = value.GetRawText();
                         }
                     }
                 }
-            ),
+            }),
         ];
 
         var rows = new List<(string Name, double Ms)> { ("read files + split lines", readMs) };

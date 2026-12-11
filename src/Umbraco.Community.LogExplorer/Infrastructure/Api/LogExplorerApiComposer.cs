@@ -31,9 +31,8 @@ public sealed class LogExplorerApiComposer : IComposer
         // converter, and they require FilterNode's "kind" to come first).
         builder
             .Services.AddControllers()
-            .AddJsonOptions(
-                LogExplorerApi.Name,
-                options => LogJson.Apply(options.JsonSerializerOptions)
+            .AddJsonOptions(LogExplorerApi.Name, options =>
+                LogJson.Apply(options.JsonSerializerOptions)
             );
 
         LogExplorerApiDocument.Register(builder);

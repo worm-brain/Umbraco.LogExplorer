@@ -90,9 +90,8 @@ public class LogSourceRegistryTests
         _ = registry.GetVisibleSources(Editor);
 
         // Assert
-        FakeLogRecord error = Assert.Single(
-            _logger.Collector.GetSnapshot(),
-            record => record.Level == LogLevel.Error
+        FakeLogRecord error = Assert.Single(_logger.Collector.GetSnapshot(), record =>
+            record.Level == LogLevel.Error
         );
         Assert.Contains("'bad'", error.Message, StringComparison.Ordinal);
     }

@@ -23,31 +23,26 @@ internal static partial class LogExplorerApiDocument
         // MVC ones the controllers format with (LogExplorerApiComposer), so they get the same
         // LogJson configuration: camelCase string enums instead of integers. Strict number
         // handling only tidies the schema ("take" is an integer, not "integer or string").
-        builder.Services.Configure<HttpJsonOptions>(
-            LogExplorerApi.Name,
-            options =>
-            {
-                LogJson.Apply(options.SerializerOptions);
-                options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
-            }
-        );
+        builder.Services.Configure<HttpJsonOptions>(LogExplorerApi.Name, options =>
+        {
+            LogJson.Apply(options.SerializerOptions);
+            options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+        });
 
-        builder.AddBackOfficeOpenApiDocument(
-            LogExplorerApi.Name,
-            document =>
-                document
-                    .WithTitle(Title)
-                    .WithBackOfficeAuthentication()
-                    .WithJsonOptions(LogExplorerApi.Name)
-                    .ConfigureOpenApiOptions(options =>
-                        options.AddDocumentTransformer(
-                            (doc, _, _) =>
-                            {
-                                doc.Info.Version = "1.0";
-                                return Task.CompletedTask;
-                            }
-                        )
+        builder.AddBackOfficeOpenApiDocument(LogExplorerApi.Name, document =>
+            document
+                .WithTitle(Title)
+                .WithBackOfficeAuthentication()
+                .WithJsonOptions(LogExplorerApi.Name)
+                .ConfigureOpenApiOptions(options =>
+                    options.AddDocumentTransformer(
+                        (doc, _, _) =>
+                        {
+                            doc.Info.Version = "1.0";
+                            return Task.CompletedTask;
+                        }
                     )
+                )
         );
     }
 }

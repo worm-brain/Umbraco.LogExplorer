@@ -40,9 +40,8 @@ public class FakeLogSourceTests
         IReadOnlyList<LogRecord> records = CreateSource().Records;
 
         // Assert
-        Assert.All(
-            records,
-            record => Assert.InRange(record.Timestamp, Now.AddHours(-1), Now.AddTicks(-1))
+        Assert.All(records, record =>
+            Assert.InRange(record.Timestamp, Now.AddHours(-1), Now.AddTicks(-1))
         );
     }
 
@@ -157,10 +156,7 @@ public class FakeLogSourceTests
     public async Task QueryAsync_LastFifteenMinutes_ReturnsOnlyThatWindow()
     {
         // Arrange
-        LogQuery query = LastHour with
-        {
-            Range = new TimeRange(null, null, "15m"),
-        };
+        LogQuery query = LastHour with { Range = new TimeRange(null, null, "15m") };
 
         // Act
         LogPage page = await CreateSource().QueryAsync(query, CancellationToken.None);
@@ -191,10 +187,7 @@ public class FakeLogSourceTests
     public async Task QueryAsync_LevelSet_ReturnsOnlyThoseLevels()
     {
         // Arrange
-        LogQuery query = LastHour with
-        {
-            Levels = new HashSet<string> { "error" },
-        };
+        LogQuery query = LastHour with { Levels = new HashSet<string> { "error" } };
 
         // Act
         LogPage page = await CreateSource().QueryAsync(query, CancellationToken.None);
@@ -282,10 +275,7 @@ public class FakeLogSourceTests
     public async Task GetHistogramAsync_WithLevelSet_StillCountsEveryLevel()
     {
         // Arrange
-        LogQuery query = LastHour with
-        {
-            Levels = new HashSet<string> { "error" },
-        };
+        LogQuery query = LastHour with { Levels = new HashSet<string> { "error" } };
 
         // Act
         HistogramResult histogram = await CreateSource()
