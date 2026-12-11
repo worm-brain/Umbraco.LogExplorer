@@ -10,9 +10,7 @@
     then report advisories in a dependency graph that is never built or run (ImageSharp 3 in Site19 on a 17 build,
     for example), so the audit is off for a skipped site only. Each site is audited on its own major.
   -->
-  <PropertyGroup
-    Condition="'$(SampleUmbracoMajor)' != '' and '$(SampleUmbracoMajor)' != '$(UmbracoMajor)'"
-  >
+  <PropertyGroup Condition="'$(SampleUmbracoMajor)' != '' and '$(SampleUmbracoMajor)' != '$(UmbracoMajor)'">
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
 
