@@ -41,6 +41,15 @@ updates:
       - dependency-name: "Serilog.*"
       # The sample sites name this version again in their AppLocalIcu setting, which must match it.
       - dependency-name: "Microsoft.ICU.ICU4C.Runtime"
+      # The security pins (the "Security patches" group in Directory.Packages.props) patch packages Umbraco
+      # brings in transitively, and only the tests and sample sites reference them. Dependabot bumps them by
+      # adding direct references to the shipped package, which would force them on every consuming site, so
+      # they move by hand when the restore audit flags a new advisory.
+      - dependency-name: "System.Security.Cryptography.Pkcs"
+      - dependency-name: "System.Security.Cryptography.Xml"
+      - dependency-name: "Microsoft.Bcl.Cryptography"
+      - dependency-name: "Microsoft.Extensions.Identity.Core"
+      - dependency-name: "MessagePack"
 
   # The backoffice client.
   - package-ecosystem: bun
