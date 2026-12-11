@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        umbraco: [17, 18]
+        umbraco: [17, 18, 19]
     env:
       E2E_SITES: ${{ matrix.umbraco }}
     defaults:
@@ -39,6 +39,9 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # SDK 11 (global.json) builds every major; the .NET 10 SDK alongside it brings the runtime the
+          # 17/18 tests and sites run on, and the one CSharpier (rollForward: false) needs (ADR 0031).
+          dotnet-version: 10.0.x
           global-json-file: global.json
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0

@@ -1,6 +1,7 @@
 # Releases a version when its tag is pushed: `git tag v17.1.0 && git push origin v17.1.0`. The tag sets the
-# version of every package, and its first number selects the Umbraco major (ADR 0010), so v17.1.0 releases
-# the Umbraco 17 line and v18.1.0 the Umbraco 18 line. Tags with a suffix (v17.1.0-beta.1) are pre-releases.
+# version of every package, and its first number selects the Umbraco major (ADR 0010, ADR 0031), so v17.1.0
+# releases the Umbraco 17 line, v18.1.0 the Umbraco 18 line and v19.1.0 the Umbraco 19 line. Tags with a
+# suffix (v17.1.0-beta.1) are pre-releases.
 #
 # The jobs run in order, and each one runs only when the one before it passed:
 #   1. security        the Security workflow (security.yml) as a gate.
@@ -56,27 +57,34 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # SDK 11 (global.json) builds every major; the .NET 10 SDK alongside it brings the runtime the
+          # 17/18 tests and sites run on, and the one CSharpier (rollForward: false) needs (ADR 0031).
+          dotnet-version: 10.0.x
           global-json-file: global.json
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.3.3
 
-      # The tag sets the version for every package; its major (17 or 18) selects the Umbraco build.
+      # The tag sets the version for every package; its major (17, 18 or 19) selects the Umbraco build.
       - name: Resolve the version and Umbraco major from the tag
         id: version
         run: |
           version="${GITHUB_REF_NAME#v}"
           major="${version%%.*}"
-          if [ "$major" != "17" ] && [ "$major" != "18" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME must start with the Umbraco major (v17.x.y or v18.x.y)."
-            exit 1
-          fi
+          case "$major" in
+            17|18|19) ;;
+            *)
+              echo "::error::Tag $GITHUB_REF_NAME must start with the Umbraco major (v17.x.y, v18.x.y or v19.x.y)."
+              exit 1
+              ;;
+          esac
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "major=$major" >> "$GITHUB_OUTPUT"
 
-      # The release notes are the CHANGELOG.md section whose heading names this version in brackets. Both
-      # majors release under one heading (`## [17.1.0] and [18.1.0] - 2026-10-20`), so each tag finds it.
+      # The release notes are the CHANGELOG.md section whose heading names this version in brackets. Every
+      # major releases under one heading (`## [17.1.0], [18.1.0] and [19.1.0] - 2026-12-20`), so each tag
+      # finds it.
       # Read here, before anything is published, so a missing section stops the release early.
       - name: Read the release notes from CHANGELOG.md
         env:
@@ -126,6 +134,9 @@ jobs:
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # SDK 11 (global.json) builds every major; the .NET 10 SDK alongside it brings the runtime the
+          # 17/18 tests and sites run on, and the one CSharpier (rollForward: false) needs (ADR 0031).
+          dotnet-version: 10.0.x
           global-json-file: global.json
 
       # uv also provides the Python the script asks for in its inline metadata.
