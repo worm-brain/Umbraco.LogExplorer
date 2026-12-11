@@ -22,7 +22,8 @@ namespace Umbraco.Community.LogExplorer.Features.Sources.Files;
 /// <c>Has()</c> and the long built-in names (<c>@Level</c>, <c>@Message</c>, <c>@MessageTemplate</c>,
 /// <c>@Exception</c>, <c>@Properties</c>, <c>@Timestamp</c>). Like the core viewer, an input with no
 /// space and none of <c>()+=*&lt;&gt;%-</c> is a plain search of the rendered message: case-sensitive
-/// on Umbraco 17 and 18, case-insensitive on 19 (<see cref="MessageSearch"/>, ADR 0031).
+/// on Umbraco 17 and 18.0 to 18.3, case-insensitive on 18.4 and later and on 19
+/// (<see cref="MessageSearch"/>, ADR 0031).
 /// </para>
 /// <para>
 /// One deliberate difference: where the core viewer silently falls back to a message search when
@@ -128,7 +129,7 @@ internal static partial class NativeFilter
 
     /// <summary>
     /// The core viewer's plain-text search for this Umbraco major: a <c>like</c> over the rendered
-    /// message, with or without <c>ci</c> as that major's <c>ExpressionFilter</c> has it.
+    /// message, with or without <c>ci</c> as the running Umbraco's <c>ExpressionFilter</c> has it.
     /// </summary>
     /// <param name="escapedText">The plain text, already escaped for a <c>like</c> pattern.</param>
     /// <returns>The message search expression.</returns>

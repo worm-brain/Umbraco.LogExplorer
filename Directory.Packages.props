@@ -17,7 +17,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(UmbracoMajor)' == '18'">
     <UmbracoPackageRange>[18.0.0, 19.0.0)</UmbracoPackageRange>
-    <UmbracoDevVersion>18.2.0</UmbracoDevVersion>
+    <UmbracoDevVersion>18.4.0</UmbracoDevVersion>
   </PropertyGroup>
   <!-- 19 is a short-term-support release on net11.0 (ADR 0031). -->
   <PropertyGroup Condition="'$(UmbracoMajor)' == '19'">
@@ -41,9 +41,9 @@
     <!-- Versions Umbraco 17.7 depends on (Umbraco.Cms.Infrastructure nuspec), so tests write and read the same formats. -->
     <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
     <PackageVersion Include="Serilog.Formatting.Compact" Version="3.0.0" />
-    <!-- The files provider reads compact JSON with the same reader Umbraco 17 and 18 ship (4.0.0 from 17.0.0 to 18.2.0). -->
+    <!-- The files provider reads compact JSON with the same reader Umbraco 17 and 18 ship (4.0.0 from 17.0.0 to 18.4.0). -->
     <PackageVersion Include="Serilog.Formatting.Compact.Reader" Version="4.0.0" />
-    <!-- The core Log Viewer's filter dialect: Umbraco 17.0.0 to 18.2.0 all depend on 5.0.0 (ADR 0013). -->
+    <!-- The core Log Viewer's filter dialect: Umbraco 17.0.0 to 18.4.0 all depend on 5.0.0 (ADR 0013). -->
     <PackageVersion Include="Serilog.Expressions" Version="5.0.0" />
   </ItemGroup>
 
