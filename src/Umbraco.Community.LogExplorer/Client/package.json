@@ -17,9 +17,9 @@
     "generate": "bun scripts/generate-openapi.ts https://localhost:44370/umbraco/swagger/log-explorer/swagger.json"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
+    "@axe-core/playwright": "^4.14.1",
     "@hey-api/openapi-ts": "^0.99.0",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "^26.6.6",
     "@umbraco-cms/backoffice": "^17.8.2",
     "happy-dom": "^21.0.4",
