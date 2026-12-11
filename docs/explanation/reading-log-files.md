@@ -51,7 +51,10 @@ that has grown since is read afresh.
 ## Native queries
 
 Native mode on this source uses Serilog Expressions with the same resolver as the core Log Viewer,
-so a query that works in one works in the other. The explorer evaluates your chips in .NET
+so a query that works in one works in the other. That includes the core viewer's shortcut: a
+single word with no operators searches the message for that text. Like the core viewer, it ignores
+capitalisation on Umbraco 18.4 and later and on 19, and matches it exactly on 17 and 18.0 to 18.3.
+The explorer evaluates your chips in .NET
 directly rather than turning them into an expression first, which keeps numbers, nested objects
 and arrays typed.
 
