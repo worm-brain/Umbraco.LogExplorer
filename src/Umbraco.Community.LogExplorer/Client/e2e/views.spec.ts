@@ -36,6 +36,9 @@ test("the three views load on the site's own log files", async ({ page }) => {
   await page.getByRole("tab", { name: "Overview" }).click();
   await expect(page).toHaveURL(/\/view\/overview/);
   await expect(overviewHeading(page)).toBeVisible();
+  // The files source also shows each sink's configured minimum level (GET /minimum-levels, ADR 0019).
+  const minimumLevels = page.getByRole("region", { name: "Minimum levels (configuration)" });
+  await expect(minimumLevels.getByRole("term").first()).toBeVisible();
 });
 
 test("the three views load on the sample source", async ({ page }) => {

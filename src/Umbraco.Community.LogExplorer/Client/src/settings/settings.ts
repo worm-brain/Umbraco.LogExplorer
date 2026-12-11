@@ -1,6 +1,6 @@
 import { SettingsService, type SettingsResponseModel } from "../api/index.js";
 
-/** Alias of the core Settings > Advanced > Log Viewer menu item, the same in 17 and 18. */
+/** Alias of the core Settings > Advanced > Log Viewer menu item, the same in 17, 18 and 19. */
 export const CORE_LOG_VIEWER_MENU_ITEM_ALIAS = "Umb.MenuItem.LogViewer";
 
 /**
