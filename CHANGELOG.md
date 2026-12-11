@@ -14,6 +14,7 @@ All notable user-visible changes to this project are documented here. The format
 ### Changed
 
 - The backoffice client signs its API requests in through the backoffice's `configureClient` where the backoffice has it (Umbraco 17.3 and later, 18 and 19), so it works with Umbraco 19's cookie sign-in. Umbraco 17.0 to 17.2 keep the previous token sign-in.
+- With that sign-in, the backoffice's own error handling also covers Log Explorer's requests (Umbraco 17.3 and later, 18 and 19): a 403 (no access to a source) shows the backoffice's own notification, and a 403 or 404 shows a general message instead of Log Explorer's specific error detail.
 
 ## [17.0.0] and [18.0.0] - 2026-10-05
 
