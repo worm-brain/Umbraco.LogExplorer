@@ -112,7 +112,7 @@ src/
   Umbraco.Community.LogExplorer.Core/   contracts, the search syntax parser, filters; no Umbraco references
   Umbraco.Community.LogExplorer/        the Umbraco package: API, sources, files provider, backoffice client (Client/)
 tests/                                  xUnit v3 test projects, one per area, plus the provider contract suite
-samples/                                Umbraco 17 and 18 sample sites with a log generator
+samples/                                Umbraco 17, 18 and 19 sample sites with a log generator
 docs/                                   the public documentation
 ```
 
@@ -121,40 +121,43 @@ handler and client elements (ADR 0002). The Core project must not reference Umbr
 
 ## Prerequisites
 
-- .NET SDK 10 (see `global.json`)
+- .NET SDK 11 (see `global.json`), plus the .NET 10 runtime for the Umbraco 17 and 18 builds
 - [Bun](https://bun.sh/) for the backoffice client
 
 ## Build and run
 
-The package builds once per Umbraco major (ADR 0010). `dotnet build` targets Umbraco 17;
-`-p:UmbracoMajor=18` targets Umbraco 18. Major-specific code goes only in paired `*.V17.cs` and
-`*.V18.cs` files.
+The package builds once per Umbraco major (ADR 0010, ADR 0031). `dotnet build` targets Umbraco 17;
+`-p:UmbracoMajor=18` targets Umbraco 18 and `-p:UmbracoMajor=19` targets Umbraco 19 (on .NET 11).
+Major-specific code goes only in paired `*.V17.cs`, `*.V18.cs` and `*.V19.cs` files; code 18 and 19
+share stays in the `*.V18.cs` file, guarded `#if UMBRACO_18 || UMBRACO_19`.
 
 ```sh
 # The backoffice client (its output is gitignored)
 cd src/Umbraco.Community.LogExplorer/Client && bun install && bun run build
 
-# A sample site: https://localhost:44370/umbraco (17) or https://localhost:44380/umbraco (18)
+# A sample site: https://localhost:44370/umbraco (17), :44380 (18) or :44390 (19)
 dotnet run --project samples/LogExplorer.Site17
 dotnet run --project samples/LogExplorer.Site18 -p:UmbracoMajor=18
+dotnet run --project samples/LogExplorer.Site19 -p:UmbracoMajor=19
 ```
 
 Each sample site runs on one major. A solution build for the other major skips it, and building or
-running it on its own for the other major fails with the switch to use. Both sample sites install
+running it on its own for the other major fails with the switch to use. Every sample site installs
 themselves on first run (SQLite) and sign in with `admin@example.com` / `1234567890` (development
 only). [samples/README.md](samples/README.md) covers the log generator.
 
 ## Test
 
-Run every suite before you commit, for both majors when your change touches Umbraco APIs:
+Run every suite before you commit, for every major when your change touches Umbraco APIs:
 
 ```sh
 dotnet build && dotnet test
 dotnet build -p:UmbracoMajor=18 && dotnet test --solution Umbraco.Community.LogExplorer.slnx -p:UmbracoMajor=18
+dotnet build -p:UmbracoMajor=19 && dotnet test --solution Umbraco.Community.LogExplorer.slnx -p:UmbracoMajor=19
 
 cd src/Umbraco.Community.LogExplorer/Client
 bun run format:check && bun run typecheck && bun run test && bun run build
-bun run e2e   # Playwright on both sample sites
+bun run e2e   # Playwright on every sample site
 ```
 
 Stop any running sample site first: a locked DLL shows up as build errors.

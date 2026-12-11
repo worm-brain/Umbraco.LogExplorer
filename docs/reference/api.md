@@ -6,7 +6,7 @@ The explorer's backoffice UI calls its own Management API. Scripts and tools can
 - **Authentication:** a backoffice access token, as for Umbraco's own Management API. Every
   endpoint requires access to the Settings section.
 - **OpenAPI document:** `log-explorer`, at `/umbraco/swagger/log-explorer/swagger.json` on
-  Umbraco 17 and `/umbraco/openapi/log-explorer.json` on Umbraco 18.
+  Umbraco 17 and `/umbraco/openapi/log-explorer.json` on Umbraco 18 and 19.
 - **JSON:** camelCase. Filters are objects with a `kind` of `and`, `or`, `not`, `condition` or
   `text`.
 

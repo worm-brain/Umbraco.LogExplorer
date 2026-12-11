@@ -7,7 +7,7 @@ requests are issue-first and invitation-only.
 
 ## What this is
 
-`Umbraco.Community.LogExplorer` is an Umbraco 17/18 backoffice log explorer and a drop-in
+`Umbraco.Community.LogExplorer` is an Umbraco 17/18/19 backoffice log explorer and a drop-in
 replacement for the built-in Log Viewer: click-to-filter search over Umbraco's own log files, then
 Application Insights and Seq, through a provider model built on the OpenTelemetry log record. It
 ships two NuGet packages per Umbraco major: the package, and `Umbraco.Community.LogExplorer.Core`
@@ -27,9 +27,12 @@ build and UI briefs (ADR 0030); every decision a contributor needs is recorded i
 - Never query through `ILogViewerService` (ADR 0003).
 - Tooling (ADR 0006): Bun, Vite, Vitest and Prettier for the client; xUnit v3, NSubstitute and
   CSharpier for .NET.
-- One package per Umbraco major (ADR 0010): `dotnet build` targets 17, `-p:UmbracoMajor=18`
-  targets 18. Major-specific code goes in paired `*.V17.cs` / `*.V18.cs` files. Build and test both
-  majors before committing anything that touches Umbraco APIs.
+- One package per Umbraco major (ADR 0010, ADR 0031): `dotnet build` targets 17 (net10.0),
+  `-p:UmbracoMajor=18` targets 18 (net10.0) and `-p:UmbracoMajor=19` targets 19 (net11.0).
+  Major-specific code goes in paired `*.V17.cs` / `*.V18.cs` / `*.V19.cs` files, each named after the
+  earliest major it serves and guarded for every major it serves (`#if UMBRACO_18 || UMBRACO_19`);
+  never inline `#if` in shared files. Build and test every major before committing anything that
+  touches Umbraco APIs.
 - Run the tests before every commit and read the build summary. Stop any running sample site first:
   a locked DLL shows up as build errors.
 - C# members carry XML doc comments, exported TypeScript carries TSDoc, and new or changed code
@@ -37,12 +40,12 @@ build and UI briefs (ADR 0030); every decision a contributor needs is recorded i
 - Conventional Commits, ASCII only.
 - Every user-visible change adds a line under `## [Unreleased]` in `CHANGELOG.md` and updates the
   `docs/` page that describes it (CONTRIBUTING.md has the docs style guide).
-- Branches: `main` plus one short-lived branch per pull request. Both majors build from `main`.
+- Branches: `main` plus one short-lived branch per pull request. Every major builds from `main`.
 
 ## Commands
 
 ```sh
-# .NET: format check, build and test for Umbraco 17; add -p:UmbracoMajor=18 for 18
+# .NET: format check, build and test for Umbraco 17; add -p:UmbracoMajor=18 or =19 for 18 or 19
 dotnet tool restore && dotnet csharpier check .
 dotnet build -warnaserror
 dotnet test --solution Umbraco.Community.LogExplorer.slnx
@@ -50,13 +53,14 @@ dotnet test --solution Umbraco.Community.LogExplorer.slnx
 # Client, in src/Umbraco.Community.LogExplorer/Client
 bun install
 bun run format:check && bun run typecheck && bun run test && bun run build
-bun run e2e                # Playwright against both sample sites
+bun run e2e                # Playwright against every sample site (E2E_SITES=19 for one)
 bun run docs:screenshots   # retake docs/images/*.png from a fresh Umbraco 17 sample site on port 44376
 bun run generate           # regenerate src/api/ from the running Umbraco 17 sample site
 
 # Sample sites; build the client first, because its output is gitignored
 dotnet run --project samples/LogExplorer.Site17                      # https://localhost:44370/umbraco
 dotnet run --project samples/LogExplorer.Site18 -p:UmbracoMajor=18   # https://localhost:44380/umbraco
+dotnet run --project samples/LogExplorer.Site19 -p:UmbracoMajor=19   # https://localhost:44390/umbraco
 ```
 
 The sample sites install themselves on first run (SQLite) and sign in with `admin@example.com` /
@@ -64,13 +68,13 @@ The sample sites install themselves on first run (SQLite) and sign in with `admi
 development-only `Umbraco:CMS:Imaging:HMACSecretKey`, because without one the unattended install
 writes a generated key into `appsettings.json`; never commit a key there. Each runs on one Umbraco
 major: a solution build for the other major skips it, and building or running it on its own for
-the other major fails with the switch to use. The e2e suite starts them on ports 44374 (17) and
-44384 (18).
+the other major fails with the switch to use. The e2e suite starts them on ports 44374 (17), 44384
+(18) and 44394 (19).
 
-To release, move the `## [Unreleased]` entries under `## [17.x.y] and [18.x.y] - <date>` in the
-commit you tag, then push the tags `v17.x.y` and `v18.x.y`. `release.yml` runs the security gate,
-tests, packs, smoke-tests the packed packages (ADR 0022), publishes to nuget.org and creates the
-GitHub Release from that CHANGELOG section. A suffix (`v17.1.0-beta.1`) makes a pre-release.
+To release, move the `## [Unreleased]` entries under `## [17.x.y], [18.x.y] and [19.x.y] - <date>`
+in the commit you tag, then push the tags `v17.x.y`, `v18.x.y` and `v19.x.y`. `release.yml` runs the
+security gate, tests, packs, smoke-tests the packed packages (ADR 0022), publishes to nuget.org and
+creates the GitHub Release from that CHANGELOG section. A suffix (`v17.1.0-beta.1`) makes a pre-release.
 
 ## Backoffice client facts
 

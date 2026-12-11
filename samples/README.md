@@ -1,21 +1,22 @@
 # Sample sites
 
-Two Umbraco sites for developing and testing the package. Both reference the package as a
+Three Umbraco sites for developing and testing the package, one per major. Each references the package as a
 project, install themselves unattended on first run (SQLite), and are never packed.
 
 | Site | Umbraco | Build with | URL |
 | --- | --- | --- | --- |
-| `LogExplorer.Site17` | 17.7.0 | default (`UmbracoMajor=17`) | https://localhost:44370/umbraco |
+| `LogExplorer.Site17` | 17.9.0 | default (`UmbracoMajor=17`) | https://localhost:44370/umbraco |
 | `LogExplorer.Site18` | 18.2.0 | `-p:UmbracoMajor=18` | https://localhost:44380/umbraco |
+| `LogExplorer.Site19` | 19.0.0 | `-p:UmbracoMajor=19` | https://localhost:44390/umbraco |
 
-The package is built once per Umbraco major (ADR 0010), selected by the `UmbracoMajor` MSBuild
+The package is built once per Umbraco major (ADR 0010, ADR 0031), selected by the `UmbracoMajor` MSBuild
 property; versions per major live in `Directory.Packages.props`. Each site refuses to start on the
 wrong major, so its database is never upgraded or downgraded by accident. So a build never produces a
-site that cannot start, a solution build for the other major skips the site with a message, and
+site that cannot start, a solution build for another major skips the site with a message, and
 building or running the site on its own for the other major fails with the switch to use
 (`Directory.Build.targets` here).
 
-Backoffice login on both: `admin@example.com` / `1234567890` (development only, set in
+Backoffice login on every site: `admin@example.com` / `1234567890` (development only, set in
 `appsettings.Development.json`).
 
 ## Running
@@ -25,6 +26,7 @@ Backoffice login on both: `admin@example.com` / `1234567890` (development only, 
 cd src/Umbraco.Community.LogExplorer/Client && bun install && bun run build
 dotnet run --project samples/LogExplorer.Site17
 dotnet run --project samples/LogExplorer.Site18 -p:UmbracoMajor=18
+dotnet run --project samples/LogExplorer.Site19 -p:UmbracoMajor=19
 ```
 
 For client work, keep `bun run watch` running in `src/Umbraco.Community.LogExplorer/Client` and
@@ -33,18 +35,18 @@ starts, so restart the site once after the very first client build on a fresh cl
 
 ## End-to-end tests
 
-The Playwright suite (ADR 0020) starts both sites itself, on https://localhost:44374 (17) and
-https://localhost:44384 (18), with the log generator on:
+The Playwright suite (ADR 0020) starts the sites itself, on https://localhost:44374 (17),
+https://localhost:44384 (18) and https://localhost:44394 (19), with the log generator on:
 
 ```sh
 cd src/Umbraco.Community.LogExplorer/Client
 bunx playwright install chromium   # once
-bun run e2e                        # builds the client and both sites, then runs every spec on each
+bun run e2e                        # builds the client and every site, then runs every spec on each
 E2E_SITES=18 bun run e2e           # one site only
 bun run e2e:report                 # the HTML report of the last run
 ```
 
-`E2E_SITE17_PORT` / `E2E_SITE18_PORT` change the ports. A site already running on its e2e port is
+`E2E_SITE17_PORT` / `E2E_SITE18_PORT` / `E2E_SITE19_PORT` change the ports. A site already running on its e2e port is
 reused; run with `E2E_SKIP_BUILD=1` then, because the build cannot replace its locked DLLs.
 
 ## Package smoke test
@@ -57,6 +59,8 @@ dotnet pack Umbraco.Community.LogExplorer.slnx -o <pkgs17> -p:UmbracoMajor=17 -p
 uv run tests/package-smoke/smoke_nupkg.py --packages <pkgs17> --major 17       # 17.0.0 and the newest 17
 dotnet pack Umbraco.Community.LogExplorer.slnx -o <pkgs18> -p:UmbracoMajor=18 -p:Version=18.0.0-alpha.0
 uv run tests/package-smoke/smoke_nupkg.py --packages <pkgs18> --major 18 --umbraco 18.1.1   # one version
+dotnet pack Umbraco.Community.LogExplorer.slnx -o <pkgs19> -p:UmbracoMajor=19 -p:Version=19.0.0-alpha.0
+uv run tests/package-smoke/smoke_nupkg.py --packages <pkgs19> --major 19
 ```
 
 Use a separate output folder per major. `--keep` leaves the sites running for a look (admin

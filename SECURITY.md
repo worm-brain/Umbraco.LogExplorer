@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `17.x` | 17 | Yes |
 | `18.x` | 18 | Yes |
+| `19.x` | 19 | Yes, while Umbraco supports 19 (short-term support, to December 2027) |
 
 Security fixes go into the newest release of each line.
 

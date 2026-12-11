@@ -1,6 +1,6 @@
 # ADR 0010: Build one package per Umbraco major from one source tree
 
-- Status: Accepted
+- Status: Accepted, amended by ADR 0031 (a third line, Umbraco 19 on net11.0)
 - Date: 2026-10-01
 - Supersedes: ADR 0001 (its fallback is now the plan)
 - Issues: #27, #28

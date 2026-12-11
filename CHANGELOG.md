@@ -6,6 +6,15 @@ All notable user-visible changes to this project are documented here. The format
 
 ## [Unreleased]
 
+### Added
+
+- A `19.x` package line for Umbraco 19 on .NET 11, built from the same source as the `17.x` and `18.x` lines (ADR 0031). Umbraco 19 is a short-term-support release.
+- 19 only: native mode's plain-text search ignores capitalisation, as the Umbraco 19 Log Viewer's does, so a saved core search finds the same entries in both.
+
+### Changed
+
+- The backoffice client signs its API requests in through the backoffice's `configureClient` where the backoffice has it (Umbraco 17.3 and later, 18 and 19), so it works with Umbraco 19's cookie sign-in. Umbraco 17.0 to 17.2 keep the previous token sign-in.
+
 ## [17.0.0] and [18.0.0] - 2026-10-05
 
 The first stable release of each package line: `17.0.0` for Umbraco 17 and `18.0.0` for Umbraco
