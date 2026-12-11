@@ -5,7 +5,8 @@
   -->
   <!--
     Which Umbraco major this build targets (ADR 0010). One source tree builds one package per major:
-    `dotnet build` targets 17; `dotnet build -p:UmbracoMajor=18` targets 18. It must be a global
+    `dotnet build` targets 17; `dotnet build -p:UmbracoMajor=18` targets 18 and `-p:UmbracoMajor=19` targets 19
+    (ADR 0031). It must be a global
     property (command line) so it reaches project references and restore alike.
     Each major gets its own bin/obj folders so switching between them never mixes restore assets.
   -->
@@ -20,7 +21,9 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- The target framework follows the Umbraco major (ADR 0031): net10.0 for 17 and 18, net11.0 for 19. -->
     <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(UmbracoMajor)' == '19'">net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

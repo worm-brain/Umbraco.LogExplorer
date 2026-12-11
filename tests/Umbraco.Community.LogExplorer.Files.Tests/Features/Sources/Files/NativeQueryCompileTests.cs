@@ -19,7 +19,8 @@ namespace Umbraco.Community.LogExplorer.Files.Tests.Features.Sources.Files;
 /// </summary>
 public class NativeQueryCompileTests
 {
-    // Saved searches of the kind the core Log Viewer's docs show, plus its plain-text shortcut.
+    // Saved searches of the kind the core Log Viewer's docs show. The plain-text shortcut differs by
+    // major and is in NativeFilterPlainTextTests.V17.cs / .V19.cs.
     public static TheoryData<string, string[]> CoreSavedSearches =>
         new()
         {
@@ -33,7 +34,6 @@ public class NativeQueryCompileTests
                 "@Level = 'Error' or @Level = 'Fatal'",
                 ["An unhandled exception has occurred while executing the request.", "Boot failed"]
             },
-            { "timeout", ["Request timeout for {Name}"] },
         };
 
     [Theory]

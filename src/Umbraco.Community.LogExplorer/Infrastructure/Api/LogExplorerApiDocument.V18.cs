@@ -1,4 +1,4 @@
-#if UMBRACO_18
+#if UMBRACO_18 || UMBRACO_19
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.DependencyInjection;
 using Umbraco.Cms.Api.Common.OpenApi;
