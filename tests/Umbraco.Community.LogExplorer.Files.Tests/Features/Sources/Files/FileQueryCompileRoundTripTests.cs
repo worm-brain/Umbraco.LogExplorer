@@ -155,9 +155,5 @@ public class FileQueryCompileRoundTripTests
         ];
 
     private static ConditionNode Condition(string field, FilterOperator op, string valueJson) =>
-        new(
-            field,
-            op,
-            valueJson == "null" ? null : JsonDocument.Parse(valueJson).RootElement.Clone()
-        );
+        new(field, op, valueJson == "null" ? null : JsonElement.Parse(valueJson));
 }

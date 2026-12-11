@@ -81,7 +81,7 @@ public class LogJsonTests
             Timestamp = DateTimeOffset.UnixEpoch,
             Attributes = new Dictionary<string, JsonElement>
             {
-                ["Value"] = JsonDocument.Parse(valueJson).RootElement,
+                ["Value"] = JsonElement.Parse(valueJson),
             },
         };
 
