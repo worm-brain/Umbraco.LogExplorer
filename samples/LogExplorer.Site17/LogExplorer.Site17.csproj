@@ -31,6 +31,7 @@
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" />
     <!-- A patched version of an Umbraco transitive dependency (Directory.Packages.props). Remove once Umbraco ships it. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
 
