@@ -25,8 +25,7 @@ internal sealed class BackOfficeUserContextAccessor(IBackOfficeSecurityAccessor 
     {
         // The controllers require Settings access, so a user is always present here; the throw
         // guards against the accessor being used outside an authorised request.
-        IUser user =
-            securityAccessor.BackOfficeSecurity?.CurrentUser
+        IUser user = securityAccessor.BackOfficeSecurity?.CurrentUser
             ?? throw new InvalidOperationException("No backoffice user is signed in.");
 
         return new UserContext(

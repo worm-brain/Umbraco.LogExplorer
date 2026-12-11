@@ -120,10 +120,9 @@ internal static partial class LogExplorerApiDocument
 
         private static void RenameDiscriminator(OpenApiSchema schema)
         {
-            string kind =
-                typeof(FilterNode)
-                    .GetCustomAttribute<JsonPolymorphicAttribute>()
-                    ?.TypeDiscriminatorPropertyName
+            string kind = typeof(FilterNode)
+                .GetCustomAttribute<JsonPolymorphicAttribute>()
+                ?.TypeDiscriminatorPropertyName
                 ?? UmbracoDiscriminator;
 
             if (

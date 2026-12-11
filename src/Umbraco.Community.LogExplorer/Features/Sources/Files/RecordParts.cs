@@ -51,13 +51,11 @@ internal static class FilterRecordParts
         filter switch
         {
             null => RecordParts.None,
-            AndNode and => and.Children.Aggregate(
-                RecordParts.None,
-                (parts, child) => parts | For(child)
+            AndNode and => and.Children.Aggregate(RecordParts.None, (parts, child) =>
+                parts | For(child)
             ),
-            OrNode or => or.Children.Aggregate(
-                RecordParts.None,
-                (parts, child) => parts | For(child)
+            OrNode or => or.Children.Aggregate(RecordParts.None, (parts, child) =>
+                parts | For(child)
             ),
             NotNode not => For(not.Child),
             // Text search reads the body and the exception message (LogRecordFilter.MatchesText).
