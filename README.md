@@ -143,10 +143,10 @@ for Umbraco 18 and `19.x` versions for Umbraco 19. Pick the line that matches yo
 
 ```sh
 # Umbraco 17
-dotnet add package Umbraco.Community.LogExplorer --version 17.0.0
+dotnet add package Umbraco.Community.LogExplorer --version 17.1.0
 
 # Umbraco 18
-dotnet add package Umbraco.Community.LogExplorer --version 18.0.0
+dotnet add package Umbraco.Community.LogExplorer --version 18.1.0
 
 # Umbraco 19
 dotnet add package Umbraco.Community.LogExplorer --version 19.0.0
