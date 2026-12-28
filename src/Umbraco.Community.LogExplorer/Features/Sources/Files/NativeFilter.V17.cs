@@ -1,9 +1,8 @@
-#if UMBRACO_17 || UMBRACO_18
+#if UMBRACO_17
 namespace Umbraco.Community.LogExplorer.Features.Sources.Files;
 
 /// <summary>
-/// Umbraco 17 and 18: the core viewer's plain-text search is case-sensitive (ADR 0013). Umbraco
-/// 18.4 made it case-insensitive, as 19 is; the 18 line keeps the 18.0 floor's behaviour.
+/// Umbraco 17: the core viewer's plain-text search is case-sensitive (ADR 0013).
 /// </summary>
 internal static partial class NativeFilter
 {

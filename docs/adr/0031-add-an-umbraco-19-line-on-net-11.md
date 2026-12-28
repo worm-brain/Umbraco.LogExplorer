@@ -1,6 +1,6 @@
 # ADR 0031: Add an Umbraco 19 package line on .NET 11, sharing the 18 code where 19 agrees
 
-- Status: Accepted
+- Status: Accepted, amended 2026-12-11 (planning#119: the 18 line follows the running minor's plain-text search)
 - Date: 2026-12-11
 - Amends: ADR 0010
 - Issue: planning#96 (standard: planning#94, client auth spike: planning#93)
@@ -54,8 +54,7 @@ What a 19 build of this repository showed:
 - **The files dialect follows each major's core viewer (amends ADR 0013).** `NativeFilter`'s
   plain-text search is `@Message like '%text%'` on 17 and 18 (`NativeFilter.V17.cs`) and
   `@Message like '%text%' ci` on 19 (`NativeFilter.V19.cs`), so a core saved search selects the
-  same entries in both viewers. The 18 line keeps the case-sensitive search of its 18.0 floor;
-  18.4+ hosts differ from it for plain text only.
+  same entries in both viewers. On 18 it follows the minor the site runs (see the amendment below).
 - **Security pins per major.** The 10.0.x pins and their references carry
   `'$(UmbracoMajor)' == '17' or '$(UmbracoMajor)' == '18'`. `Microsoft.Bcl.Cryptography` is pinned
   on every major at a version per major (10.0.16 for 17/18, 11.0.1 for 19), so its references are
@@ -71,6 +70,32 @@ What a 19 build of this repository showed:
   generated models, none of the dropped settings, and no ImageSharp audit suppressions.
 - **CI, e2e, security and release** run 17, 18 and 19; a `v19.*` tag releases the 19 line, and the
   smoke test accepts `--major 19` (harness v0.2.0 signs in to 19 by cookie).
+
+## Amendment: the 18 line follows the running minor (planning#119)
+
+Context: Umbraco 18.4.0 added `ci` to the core viewer's plain-text search (verified in the
+`Umbraco.Infrastructure` 18.3.1 and 18.4.0 assemblies: only 18.4.0 has `%' ci`). The 18 line's
+package range is `[18.0.0, 19.0.0)`, so a single 18 build has to serve both behaviours.
+
+Options considered:
+
+1. Raise the 18 line's floor to 18.4 and ignore case on all of 18. Rejected: it drops 18.0-18.3
+   sites from new package versions only to make their search differ from their own core viewer.
+2. Ignore case on all of 18 without raising the floor. Rejected: 18.0-18.3 sites would then
+   differ from their core viewer, which is the mismatch this change exists to remove.
+3. **Detect the running minor (chosen).** `NativeFilter.V18.cs` (`#if UMBRACO_18`) reads the
+   assembly version of the running `Umbraco.Infrastructure`, the assembly that holds the core
+   viewer's `ExpressionFilter`, once per process, and adds `ci` from 18.4.0. An unknown version
+   counts as case-sensitive, the floor's behaviour.
+
+Decision: option 3. `NativeFilter.V17.cs` narrows to `#if UMBRACO_17`; 17 and 19 are unchanged.
+The 18 dev version (tests, sample site and e2e) moves to 18.4.0, so CI runs the case-insensitive
+path against the real 18.4 viewer (`NativeQueryCompileTests` compares with core's
+`ExpressionFilter`); the version check is unit-tested either side of 18.4, and the 18.0-18.3 path
+was checked locally by running the 18 tests against 18.3.1. The floor stays 18.0.0.
+
+Consequence: a later 18 minor that changes the search again needs another version check here, and
+the version is read once, so it takes effect at the next site restart, as any Umbraco upgrade does.
 
 ## Consequences
 

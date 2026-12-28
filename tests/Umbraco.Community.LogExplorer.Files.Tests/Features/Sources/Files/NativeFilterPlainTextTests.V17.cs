@@ -1,4 +1,4 @@
-#if UMBRACO_17 || UMBRACO_18
+#if UMBRACO_17
 using Serilog.Events;
 using Umbraco.Community.LogExplorer.Core.Query;
 using Umbraco.Community.LogExplorer.Features.Sources.Files;
@@ -7,7 +7,7 @@ using Umbraco.Community.LogExplorer.Files.Tests.TestSupport;
 namespace Umbraco.Community.LogExplorer.Files.Tests.Features.Sources.Files;
 
 /// <summary>
-/// Umbraco 17 and 18: like the core viewer, plain text is a case-sensitive message search (ADR 0013).
+/// Umbraco 17: like the core viewer, plain text is a case-sensitive message search (ADR 0013).
 /// </summary>
 public class NativeFilterPlainTextTests
 {

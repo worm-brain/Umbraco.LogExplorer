@@ -9,7 +9,7 @@ All notable user-visible changes to this project are documented here. The format
 ### Added
 
 - A `19.x` package line for Umbraco 19 on .NET 11, built from the same source as the `17.x` and `18.x` lines (ADR 0031). Umbraco 19 is a short-term-support release.
-- 19 only: native mode's plain-text search ignores capitalisation, as the Umbraco 19 Log Viewer's does, so a saved core search finds the same entries in both.
+- Umbraco 18.4 and later, and 19: native mode's plain-text search ignores capitalisation, as those versions' core Log Viewer does, so a saved core search finds the same entries in both. Umbraco 17 and 18.0 to 18.3 keep the case-sensitive search their core Log Viewer has. The 18 package checks which minor the site runs, so it still installs on 18.0 and later.
 
 ### Changed
 

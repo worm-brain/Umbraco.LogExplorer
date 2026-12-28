@@ -6,7 +6,7 @@ project, install themselves unattended on first run (SQLite), and are never pack
 | Site | Umbraco | Build with | URL |
 | --- | --- | --- | --- |
 | `LogExplorer.Site17` | 17.9.0 | default (`UmbracoMajor=17`) | https://localhost:44370/umbraco |
-| `LogExplorer.Site18` | 18.2.0 | `-p:UmbracoMajor=18` | https://localhost:44380/umbraco |
+| `LogExplorer.Site18` | 18.4.0 | `-p:UmbracoMajor=18` | https://localhost:44380/umbraco |
 | `LogExplorer.Site19` | 19.0.0 | `-p:UmbracoMajor=19` | https://localhost:44390/umbraco |
 
 The package is built once per Umbraco major (ADR 0010, ADR 0031), selected by the `UmbracoMajor` MSBuild
